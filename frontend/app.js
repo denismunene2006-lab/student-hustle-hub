@@ -1392,30 +1392,29 @@
 
     host.innerHTML = `
       <nav class="app-navbar-shell sticky top-0 z-50 border-b border-slate-200/75 bg-white/85 shadow-[0_1px_12px_-4px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/85 dark:shadow-[0_4px_20px_-8px_rgba(2,6,23,0.7)]">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-          <a href="index.html" class="inline-flex items-center gap-3 rounded-xl px-1.5 py-1 text-base font-bold tracking-tight text-slate-900 transition hover:opacity-90 dark:text-white">
-            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white shadow-sm shadow-teal-600/25">
-              <i data-lucide="briefcase" class="h-4.5 w-4.5"></i>
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5">
+          <a href="index.html" class="inline-flex items-center gap-3 rounded-xl px-2 py-1 text-base font-bold tracking-tight text-slate-900 transition hover:bg-slate-100/80 dark:text-white dark:hover:bg-slate-800/70">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white shadow-sm shadow-teal-600/25">
+              <i data-lucide="briefcase" class="h-5 w-5"></i>
             </span>
             <span class="leading-tight">
-              <span class="block text-[15px] font-bold">Student Hustle Hub</span>
-              <span class="hidden text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:block">Campus Marketplace</span>
+              <span class="block">Student Hustle Hub</span>
+              <span class="hidden text-xs font-medium text-slate-500 dark:text-slate-400 sm:block">Campus Service Marketplace</span>
             </span>
           </a>
 
-          <div class="hidden items-center gap-1.5 md:flex">
+          <div class="hidden items-center gap-1 md:flex">
             ${buildLinks(user, false)}
-            <div class="mx-1 h-5 w-px bg-slate-200 dark:bg-slate-800"></div>
-            <button type="button" data-action="toggle-theme" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white/80 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white" aria-label="Toggle theme" title="Toggle light/dark theme">
+            <button type="button" data-action="toggle-theme" class="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/80 px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:bg-slate-800" aria-label="Toggle theme" title="Toggle light/dark theme">
               <i data-theme-icon data-lucide="${initialTheme === 'dark' ? 'sun' : 'moon'}" class="h-4 w-4"></i>
             </button>
           </div>
 
-          <div class="flex items-center gap-1.5 md:hidden">
-            <button type="button" data-action="toggle-theme" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white/80 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-300" aria-label="Toggle theme">
+          <div class="flex items-center gap-1 md:hidden">
+            <button type="button" data-action="toggle-theme" class="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/80 px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:bg-slate-800" aria-label="Toggle theme">
               <i data-theme-icon data-lucide="${initialTheme === 'dark' ? 'sun' : 'moon'}" class="h-4 w-4"></i>
             </button>
-            <button type="button" data-action="toggle-menu" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white/80 text-slate-700 transition hover:bg-slate-100 dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-200" aria-label="Open menu">
+            <button type="button" data-action="toggle-menu" class="${buttonClass('ghost', false)}" aria-label="Open menu">
               <i data-lucide="menu" class="h-5 w-5"></i>
             </button>
           </div>
