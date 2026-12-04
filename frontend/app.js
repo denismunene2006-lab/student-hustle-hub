@@ -1577,7 +1577,7 @@
 
       const modal = document.createElement('div');
       modal.id = 'shhub-confirm-modal';
-      modal.className = 'fixed inset-0 z-[90] flex items-center justify-center p-4 bg-white dark:bg-slate-950';
+      modal.className = 'fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/30 dark:bg-black/50 backdrop-blur-sm';
       modal.innerHTML = `
         <div class="w-full max-w-md rounded-2xl p-6 shadow-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
           <h3 class="text-lg font-semibold text-slate-900 dark:text-white">${escapeHtml(title)}</h3>
@@ -1654,7 +1654,7 @@
 
       const modal = document.createElement('div');
       modal.id = 'shhub-prompt-modal';
-      modal.className = 'fixed inset-0 z-[90] flex items-center justify-center p-4 bg-white dark:bg-slate-950';
+      modal.className = 'fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/30 dark:bg-black/50 backdrop-blur-sm';
       modal.innerHTML = `
         <div class="w-full max-w-md rounded-2xl p-6 shadow-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
           <h3 class="text-lg font-semibold text-slate-900 dark:text-white">${escapeHtml(title)}</h3>
