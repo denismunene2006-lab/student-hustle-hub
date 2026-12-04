@@ -1577,9 +1577,9 @@
 
       const modal = document.createElement('div');
       modal.id = 'shhub-confirm-modal';
-      modal.className = 'fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/50 dark:bg-black/70 backdrop-blur-sm';
+      modal.className = 'fixed inset-0 z-[90] flex items-center justify-center p-4 bg-white dark:bg-slate-950';
       modal.innerHTML = `
-        <div class="w-full max-w-md glass rounded-2xl p-6 shadow-xl">
+        <div class="w-full max-w-md rounded-2xl p-6 shadow-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
           <h3 class="text-lg font-semibold text-slate-900 dark:text-white">${escapeHtml(title)}</h3>
           <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">${escapeHtml(message)}</p>
           <div class="mt-6 flex justify-end gap-3">
@@ -1654,9 +1654,9 @@
 
       const modal = document.createElement('div');
       modal.id = 'shhub-prompt-modal';
-      modal.className = 'fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/50 dark:bg-black/70 backdrop-blur-sm';
+      modal.className = 'fixed inset-0 z-[90] flex items-center justify-center p-4 bg-white dark:bg-slate-950';
       modal.innerHTML = `
-        <div class="w-full max-w-md glass rounded-2xl p-6 shadow-xl">
+        <div class="w-full max-w-md rounded-2xl p-6 shadow-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
           <h3 class="text-lg font-semibold text-slate-900 dark:text-white">${escapeHtml(title)}</h3>
           <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">${escapeHtml(message)}</p>
           <input type="${escapeHtml(inputType)}" id="shhub-prompt-input" value="${escapeHtml(defaultValue)}" placeholder="${escapeHtml(placeholder)}" class="mt-4 w-full rounded-xl border border-slate-200/70 bg-white/80 px-3 py-3 text-sm text-slate-900 shadow-sm outline-none ring-primary/30 focus:border-primary/60 focus:ring-4 dark:border-slate-700/60 dark:bg-slate-950/50 dark:text-white" autofocus>
