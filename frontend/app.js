@@ -1311,34 +1311,35 @@
 
   const linkClass = (isMobile = false, isActive = false) =>
     [
-      'inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
+      'inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-all',
       isActive
-        ? 'bg-primary/15 text-slate-900 ring-1 ring-primary/25 dark:bg-primary/25 dark:text-white dark:ring-primary/30'
-        : 'text-slate-700 hover:text-slate-900 hover:bg-slate-900/5 dark:text-slate-200 dark:hover:text-white dark:hover:bg-white/10',
+        ? 'bg-primary/10 text-primary ring-1 ring-primary/20 dark:bg-teal-500/15 dark:text-teal-300 dark:ring-teal-500/30'
+        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70',
       isMobile ? 'w-full justify-start' : '',
     ].filter(Boolean).join(' ');
 
   const buttonClass = (variant = 'ghost', isMobile = false) => {
     const base = [
-      'inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium',
-      'transition-colors',
+      'inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold',
+      'transition-all',
       isMobile ? 'w-full justify-start' : '',
     ];
 
     const variants = {
       ghost: [
-        'text-slate-700 hover:text-slate-900 hover:bg-slate-900/5',
-        'dark:text-slate-200 dark:hover:text-white dark:hover:bg-white/10',
+        'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80',
+        'dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70',
       ],
       primary: [
-        'bg-primary text-white hover:brightness-95',
+        'bg-primary text-white shadow-sm shadow-primary/20 hover:brightness-110',
       ],
       support: [
-        'bg-emerald-500 text-white hover:bg-emerald-600',
+        'border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15',
+        'dark:border-emerald-400/25 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25',
       ],
       danger: [
-        'text-rose-600 hover:text-rose-700 hover:bg-rose-600/10',
-        'dark:text-rose-300 dark:hover:text-rose-200 dark:hover:bg-rose-300/10',
+        'text-rose-600 hover:text-rose-700 hover:bg-rose-500/10',
+        'dark:text-rose-400 dark:hover:text-rose-300 dark:hover:bg-rose-500/15',
       ],
     };
 
@@ -1390,36 +1391,37 @@
     document.documentElement.classList.toggle('dark', initialTheme === 'dark');
 
     host.innerHTML = `
-      <nav class="app-navbar-shell sticky top-0 z-50 border-b border-white/60 bg-white/86 shadow-[0_10px_32px_-22px_rgba(15,23,42,.55)] backdrop-blur-xl dark:border-slate-700/70 dark:bg-slate-950/80 dark:shadow-[0_12px_34px_-22px_rgba(2,6,23,.9)]">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5">
-          <a href="index.html" class="inline-flex items-center gap-3 rounded-xl px-2 py-1 text-base font-semibold tracking-tight text-slate-900 hover:bg-slate-900/5 dark:text-white dark:hover:bg-white/10">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white ring-1 ring-primary/30 shadow-sm">
-              <i data-lucide="briefcase" class="h-5 w-5"></i>
+      <nav class="app-navbar-shell sticky top-0 z-50 border-b border-slate-200/75 bg-white/85 shadow-[0_1px_12px_-4px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/85 dark:shadow-[0_4px_20px_-8px_rgba(2,6,23,0.7)]">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
+          <a href="index.html" class="inline-flex items-center gap-3 rounded-xl px-1.5 py-1 text-base font-bold tracking-tight text-slate-900 transition hover:opacity-90 dark:text-white">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white shadow-sm shadow-teal-600/25">
+              <i data-lucide="briefcase" class="h-4.5 w-4.5"></i>
             </span>
             <span class="leading-tight">
-              <span class="block">Student Hustle Hub</span>
-              <span class="hidden text-xs font-medium text-slate-500 dark:text-slate-300 sm:block">Campus Service Marketplace</span>
+              <span class="block text-[15px] font-bold">Student Hustle Hub</span>
+              <span class="hidden text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:block">Campus Marketplace</span>
             </span>
           </a>
 
-          <div class="hidden items-center gap-1 md:flex">
+          <div class="hidden items-center gap-1.5 md:flex">
             ${buildLinks(user, false)}
-            <button type="button" data-action="toggle-theme" class="inline-flex items-center gap-2 rounded-xl border border-slate-200/70 bg-white/80 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-white dark:border-slate-700/70 dark:bg-slate-950/60 dark:text-slate-200 dark:hover:bg-slate-950/80" aria-label="Toggle theme">
+            <div class="mx-1 h-5 w-px bg-slate-200 dark:bg-slate-800"></div>
+            <button type="button" data-action="toggle-theme" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white/80 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white" aria-label="Toggle theme" title="Toggle light/dark theme">
               <i data-theme-icon data-lucide="${initialTheme === 'dark' ? 'sun' : 'moon'}" class="h-4 w-4"></i>
             </button>
           </div>
 
-          <div class="flex items-center gap-1 md:hidden">
-            <button type="button" data-action="toggle-theme" class="inline-flex items-center gap-2 rounded-xl border border-slate-200/70 bg-white/80 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-white dark:border-slate-700/70 dark:bg-slate-950/60 dark:text-slate-200 dark:hover:bg-slate-950/80" aria-label="Toggle theme">
+          <div class="flex items-center gap-1.5 md:hidden">
+            <button type="button" data-action="toggle-theme" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white/80 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-300" aria-label="Toggle theme">
               <i data-theme-icon data-lucide="${initialTheme === 'dark' ? 'sun' : 'moon'}" class="h-4 w-4"></i>
             </button>
-            <button type="button" data-action="toggle-menu" class="${buttonClass('ghost', false)}" aria-label="Open menu">
+            <button type="button" data-action="toggle-menu" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white/80 text-slate-700 transition hover:bg-slate-100 dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-200" aria-label="Open menu">
               <i data-lucide="menu" class="h-5 w-5"></i>
             </button>
           </div>
         </div>
 
-        <div id="mobile-menu" class="hidden border-t border-slate-200/70 bg-white/90 px-4 py-3 backdrop-blur dark:border-slate-700/70 dark:bg-slate-950/75 md:hidden">
+        <div id="mobile-menu" class="hidden border-t border-slate-200/75 bg-white/95 px-4 py-3 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/95 md:hidden">
           <div class="flex flex-col gap-1">
             ${buildLinks(user, true)}
           </div>
@@ -1562,7 +1564,7 @@
 
     const footer = document.createElement('footer');
     footer.id = 'app-footer';
-    footer.className = 'floating-footer-shell fixed inset-x-0 bottom-0 z-40 px-3 pb-3 sm:px-4 sm:pb-4';
+    footer.className = 'site-footer mt-12';
 
     const quickLinks = [
       `<a href="index.html" class="${linkClass(false, getCurrentPage() === 'index.html')}">Browse</a>`,
@@ -1574,29 +1576,26 @@
     ].filter(Boolean).join('');
 
     footer.innerHTML = `
-      <div class="mx-auto max-w-7xl px-4">
-        <div class="floating-footer-card rounded-2xl px-4 py-3 sm:px-5">
-          <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-white ring-1 ring-primary/30 shadow-sm">
-                <i data-lucide="briefcase" class="h-4 w-4"></i>
-              </span>
-              <div class="min-w-0">
-                <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">Student Hustle Hub</p>
-                <p class="truncate text-xs text-slate-500 dark:text-slate-400">Find trusted student services on campus.</p>
-              </div>
+      <div class="mx-auto max-w-7xl px-4 py-6">
+        <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white shadow-sm shadow-teal-600/20">
+              <i data-lucide="briefcase" class="h-4 w-4"></i>
+            </span>
+            <div class="min-w-0">
+              <p class="truncate text-sm font-bold text-slate-900 dark:text-white">Student Hustle Hub</p>
+              <p class="truncate text-xs text-slate-500 dark:text-slate-400">Built for Kenyan campus talent &amp; trusted student services.</p>
             </div>
+          </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <div class="hidden items-center gap-2 md:flex">
-                ${quickLinks}
-              </div>
-              <button type="button" data-action="help-footer" class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-600">
-                <i data-lucide="message-circle" class="h-4 w-4"></i>
-                <span class="sm:hidden">Help</span>
-                <span class="hidden sm:inline">Help WhatsApp ${SUPPORT_NUMBER_DISPLAY}</span>
-              </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-1">
+              ${quickLinks}
             </div>
+            <button type="button" data-action="help-footer" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-500">
+              <i data-lucide="message-circle" class="h-4 w-4"></i>
+              <span>Help WhatsApp ${SUPPORT_NUMBER_DISPLAY}</span>
+            </button>
           </div>
         </div>
       </div>
@@ -1609,8 +1608,7 @@
       document.body.appendChild(footer);
     }
 
-    // Footer help button - the lower/ footer nav is pinned to the bottom,
-    // so its dropdown opens upward to avoid being clipped.
+    // Footer help button - opens upward when near bottom of viewport.
     footer.querySelector('[data-action="help-footer"]')?.addEventListener('click', function (e) {
       e.preventDefault();
       showHelpDropdown(this, 'up');

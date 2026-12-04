@@ -1,7 +1,7 @@
 // Student Hustle Hub - Service Worker
 // Increment this version string on each deploy to trigger updates
-const SW_VERSION = '2026-08-04-v1';
-const CACHE = 'shhub-v5';
+const SW_VERSION = '2026-12-04-v2';
+const CACHE = 'shhub-v6';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',

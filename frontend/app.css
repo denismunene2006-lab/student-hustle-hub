@@ -1,229 +1,234 @@
 @import url("assets/fonts/manrope.css");
 
-/* Shared styling for the static (GitHub Pages) version */
+/* Shared design system for Student Hustle Hub */
 
 :root {
   color-scheme: light;
   --brand: 15 118 110; /* teal-700 */
+  --brand-light: 20 184 166; /* teal-500 */
   --brand-2: 245 158 11; /* amber-500 */
   --surface: 255 255 255;
+  --surface-subtle: 241 245 249;
+  --canvas: 248 250 252;
   --ink: 15 23 42;
+  --border-hairline: rgba(148, 163, 184, 0.28);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.14);
+  --shadow-card-hover: 0 4px 12px -4px rgba(15, 23, 42, 0.08), 0 20px 36px -18px rgba(15, 118, 110, 0.22);
 }
 
 html.dark {
   color-scheme: dark;
-  --surface: 2 6 23;
+  --surface: 15 23 42;
+  --surface-subtle: 30 41 59;
+  --canvas: 7 11 20;
   --ink: 241 245 249;
+  --border-hairline: rgba(51, 65, 85, 0.7);
+  --shadow-card: 0 1px 2px rgba(2, 6, 23, 0.35), 0 12px 28px -18px rgba(2, 6, 23, 0.75);
+  --shadow-card-hover: 0 6px 16px -6px rgba(2, 6, 23, 0.55), 0 22px 42px -20px rgba(20, 184, 166, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   font-family: "Manrope", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  padding-bottom: 7.5rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: rgb(var(--canvas));
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
 }
 
 nav.app-navbar-shell {
   width: 100%;
 }
 
+/* Clean ambient mesh canvas background */
 .app-bg {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  isolation: isolate;
+  pointer-events: none;
   background:
-    radial-gradient(860px circle at 10% 12%, rgba(var(--brand), 0.12), transparent 44%),
-    radial-gradient(760px circle at 84% 16%, rgba(var(--brand-2), 0.1), transparent 42%),
-    linear-gradient(180deg, rgb(244 249 248), rgb(255 255 255));
-}
-
-.app-bg::before,
-.app-bg::after {
-  content: "";
-  position: absolute;
-  inset: -16%;
-  background-repeat: no-repeat;
-  background-size: cover;
-  will-change: transform;
+    radial-gradient(900px circle at 10% -5%, rgba(var(--brand), 0.1), transparent 52%),
+    radial-gradient(760px circle at 92% 4%, rgba(var(--brand-2), 0.08), transparent 48%),
+    radial-gradient(640px circle at 50% 96%, rgba(var(--brand-light), 0.06), transparent 55%),
+    rgb(var(--canvas));
 }
 
 .app-bg::before {
-  background-image: url("assets/images/campus-bg.jpg");
-  background-position: center 48%;
-  opacity: 0.26;
-  mix-blend-mode: multiply;
-  animation: drift-campus-1 52s ease-in-out infinite alternate;
-}
-
-.app-bg::after {
+  content: "";
+  position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(180deg, rgba(248, 250, 252, 0.64), rgba(255, 255, 255, 0.86)),
-    radial-gradient(720px circle at 14% 16%, rgba(15, 118, 110, 0.2), transparent 56%),
-    radial-gradient(640px circle at 82% 14%, rgba(245, 158, 11, 0.14), transparent 58%);
-  opacity: 1;
-  mix-blend-mode: normal;
-  transform: none;
-  animation: drift-campus-2 68s ease-in-out infinite alternate;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 75%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 75%);
 }
 
 html.dark .app-bg {
   background:
-    radial-gradient(900px circle at 12% 10%, rgba(var(--brand), 0.2), transparent 44%),
-    radial-gradient(800px circle at 88% 12%, rgba(var(--brand-2), 0.16), transparent 43%),
-    linear-gradient(180deg, rgb(2 6 23), rgb(7 14 27));
+    radial-gradient(920px circle at 10% -5%, rgba(var(--brand-light), 0.14), transparent 50%),
+    radial-gradient(760px circle at 92% 4%, rgba(var(--brand-2), 0.09), transparent 46%),
+    radial-gradient(640px circle at 50% 96%, rgba(var(--brand), 0.1), transparent 55%),
+    rgb(var(--canvas));
 }
 
 html.dark .app-bg::before {
-  opacity: 0.22;
-  mix-blend-mode: soft-light;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
 }
 
-html.dark .app-bg::after {
-  background-image:
-    linear-gradient(180deg, rgba(2, 6, 23, 0.7), rgba(2, 6, 23, 0.88)),
-    radial-gradient(760px circle at 14% 16%, rgba(20, 184, 166, 0.18), transparent 56%),
-    radial-gradient(640px circle at 82% 14%, rgba(245, 158, 11, 0.12), transparent 58%);
-  opacity: 1;
-  mix-blend-mode: normal;
-}
-
+/* Primary elevated surface card */
 .glass {
-  background: rgba(var(--surface), 0.9);
-  border: 1px solid rgba(148, 163, 184, 0.44);
-  box-shadow: 0 18px 42px -32px rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(12px);
+  background: rgba(var(--surface), 0.94);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(10px);
 }
 
 html.dark .glass {
-  background: rgba(var(--surface), 0.74);
-  border-color: rgba(51, 65, 85, 0.66);
-  box-shadow: 0 22px 56px -36px rgba(2, 6, 23, 0.9);
+  background: rgba(var(--surface), 0.86);
+  border-color: var(--border-hairline);
+  box-shadow: var(--shadow-card);
 }
 
+/* Editorial Hero Shell */
 .hero-shell {
   position: relative;
-  border: 1px solid transparent;
+  overflow: hidden;
   background:
-    linear-gradient(rgba(var(--surface), 0.93), rgba(var(--surface), 0.9)) padding-box,
-    linear-gradient(130deg, rgba(15, 118, 110, 0.62), rgba(99, 102, 241, 0.55), rgba(245, 158, 11, 0.56)) border-box;
+    radial-gradient(540px circle at 15% 0%, rgba(var(--brand-light), 0.12), transparent 60%),
+    radial-gradient(480px circle at 88% 10%, rgba(var(--brand-2), 0.1), transparent 55%),
+    rgba(var(--surface), 0.96);
+  border: 1px solid var(--border-hairline);
   box-shadow:
-    0 26px 56px -42px rgba(15, 23, 42, 0.52),
-    0 16px 36px -30px rgba(15, 118, 110, 0.38);
-}
-
-.hero-shell::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(420px circle at 8% 10%, rgba(15, 118, 110, 0.12), transparent 58%);
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 24px 48px -32px rgba(15, 118, 110, 0.25);
 }
 
 html.dark .hero-shell {
   background:
-    linear-gradient(rgba(2, 6, 23, 0.88), rgba(2, 6, 23, 0.84)) padding-box,
-    linear-gradient(130deg, rgba(45, 212, 191, 0.7), rgba(129, 140, 248, 0.66), rgba(251, 191, 36, 0.62)) border-box;
+    radial-gradient(540px circle at 15% 0%, rgba(var(--brand-light), 0.16), transparent 60%),
+    radial-gradient(480px circle at 88% 10%, rgba(var(--brand-2), 0.12), transparent 55%),
+    rgba(var(--surface), 0.88);
+  border-color: rgba(51, 65, 85, 0.75);
   box-shadow:
-    0 28px 64px -40px rgba(2, 6, 23, 0.9),
-    0 20px 40px -34px rgba(20, 184, 166, 0.42);
-}
-
-html.dark .hero-shell::after {
-  background: radial-gradient(420px circle at 8% 10%, rgba(20, 184, 166, 0.2), transparent 58%);
+    0 1px 2px rgba(2, 6, 23, 0.4),
+    0 24px 56px -34px rgba(20, 184, 166, 0.22);
 }
 
 .hero-chip {
-  border: 1px solid rgba(100, 116, 139, 0.35);
-  background: rgba(var(--surface), 0.66);
+  border: 1px solid var(--border-hairline);
+  background: rgba(var(--surface), 0.9);
   color: rgb(51 65 85);
   border-radius: 9999px;
-  padding: 0.4rem 0.75rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 html.dark .hero-chip {
-  border-color: rgba(71, 85, 105, 0.72);
-  background: rgba(15, 23, 42, 0.58);
-  color: rgb(203 213 225);
+  border-color: rgba(71, 85, 105, 0.7);
+  background: rgba(30, 41, 59, 0.72);
+  color: rgb(226 232 240);
 }
 
+/* Modern interactive card */
 .card-hover {
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
 }
 
 .card-hover:hover {
   transform: translateY(-3px);
-  box-shadow: 0 20px 44px -30px rgba(15, 23, 42, 0.42);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(15, 118, 110, 0.38);
+}
+
+html.dark .card-hover:hover {
+  border-color: rgba(45, 212, 191, 0.42);
 }
 
 .service-card {
   position: relative;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(rgba(var(--surface), 0.95), rgba(var(--surface), 0.92)) padding-box,
-    linear-gradient(138deg, var(--accent-1, #0f766e), var(--accent-2, #f59e0b)) border-box;
-  box-shadow:
-    0 20px 42px -34px rgba(15, 23, 42, 0.45),
-    0 14px 30px -28px rgba(var(--accent-rgb, 15, 118, 110), 0.42);
+  background: rgba(var(--surface), 0.98);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
 }
 
 html.dark .service-card {
-  background:
-    linear-gradient(rgba(2, 6, 23, 0.86), rgba(2, 6, 23, 0.82)) padding-box,
-    linear-gradient(138deg, var(--accent-1, #0f766e), var(--accent-2, #f59e0b)) border-box;
-  box-shadow:
-    0 24px 50px -36px rgba(2, 6, 23, 0.92),
-    0 16px 36px -30px rgba(var(--accent-rgb, 15, 118, 110), 0.4);
-}
-
-.service-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background:
-    radial-gradient(340px circle at 0% 0%, rgba(var(--accent-rgb, 15, 118, 110), 0.1), transparent 62%);
+  background: rgba(15, 23, 42, 0.9);
+  border-color: rgba(51, 65, 85, 0.72);
 }
 
 .service-avatar {
-  box-shadow:
-    0 0 0 2px rgba(var(--accent-rgb, 15, 118, 110), 0.32),
-    0 10px 24px -16px rgba(var(--accent-rgb, 15, 118, 110), 0.56);
+  box-shadow: 0 0 0 2px rgba(var(--brand), 0.2);
+  object-fit: cover;
+}
+
+html.dark .service-avatar {
+  box-shadow: 0 0 0 2px rgba(var(--brand-light), 0.28);
 }
 
 .service-pill {
-  border: 1px solid rgba(var(--accent-rgb, 15, 118, 110), 0.36);
-  background: rgba(var(--accent-rgb, 15, 118, 110), 0.14);
-  color: rgb(var(--accent-rgb, 15, 118, 110));
+  border: 1px solid rgba(15, 118, 110, 0.22);
+  background: rgba(15, 118, 110, 0.08);
+  color: rgb(15 118 110);
 }
 
 html.dark .service-pill {
-  border-color: rgba(var(--accent-rgb, 15, 118, 110), 0.48);
-  background: rgba(var(--accent-rgb, 15, 118, 110), 0.18);
-  color: rgb(226 232 240);
+  border-color: rgba(45, 212, 191, 0.28);
+  background: rgba(20, 184, 166, 0.14);
+  color: rgb(94 234 212);
 }
 
-.floating-footer-shell {
-  pointer-events: none;
+/* Line-clamp helpers (guarantees uniform card heights regardless of Tailwind build) */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Grounded site footer & floating update/help cards */
+.site-footer {
+  background: rgba(var(--surface), 0.78);
+  border-top: 1px solid var(--border-hairline);
+  backdrop-filter: blur(14px);
+}
+
+html.dark .site-footer {
+  background: rgba(7, 11, 20, 0.84);
+  border-top-color: rgba(51, 65, 85, 0.6);
 }
 
 .floating-footer-card {
   pointer-events: auto;
-  background: rgba(var(--surface), 0.9);
-  border: 1px solid rgba(148, 163, 184, 0.38);
-  box-shadow: 0 20px 46px -34px rgba(15, 23, 42, 0.48);
+  background: rgba(var(--surface), 0.95);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 20px 46px -24px rgba(15, 23, 42, 0.35);
   backdrop-filter: blur(16px);
 }
 
 html.dark .floating-footer-card {
-  background: rgba(var(--surface), 0.78);
-  border-color: rgba(51, 65, 85, 0.72);
-  box-shadow: 0 24px 54px -36px rgba(2, 6, 23, 0.92);
+  background: rgba(15, 23, 42, 0.92);
+  border-color: rgba(51, 65, 85, 0.78);
+  box-shadow: 0 24px 54px -26px rgba(2, 6, 23, 0.85);
 }
 
 .toast-container {
@@ -257,39 +262,7 @@ html.dark .floating-footer-card {
   }
 }
 
-@keyframes drift-campus-1 {
-  0% {
-    transform: translate3d(-2%, -1.5%, 0) scale(1.02);
-  }
-  100% {
-    transform: translate3d(3.5%, 2.2%, 0) scale(1.14);
-  }
-}
-
-@keyframes drift-campus-2 {
-  0% {
-    transform: translate3d(0.8%, 0.8%, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(-0.8%, -0.8%, 0) scale(1.02);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .app-bg::before,
-  .app-bg::after {
-    animation: none;
-  }
-}
-
 @media (max-width: 640px) {
-  body {
-    padding-bottom: 6.5rem;
-  }
-
-  /* Footer Help dropdown: open to the RIGHT of the lower Help button and
-     never extend past the right edge of the viewport on small screens.
-     Desktop/tablet positioning (right-aligned) is unchanged. */
   .help-dropdown-footer {
     right: auto !important;
     left: max(8px, min(calc(100vw - 272px), 8px + var(--help-anchor-right, 0px))) !important;
@@ -300,7 +273,7 @@ html.dark .floating-footer-card {
 /* Back-to-top button */
 .back-to-top {
   position: fixed;
-  bottom: 6rem;
+  bottom: 1.5rem;
   right: 1.5rem;
   z-index: 50;
   opacity: 0;
@@ -324,7 +297,7 @@ textarea.auto-grow {
 
 @media (max-width: 767px) {
   body {
-    padding-top: calc(4.75rem + env(safe-area-inset-top, 0px));
+    padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
   }
 
   nav.app-navbar-shell {

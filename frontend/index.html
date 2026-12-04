@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="J6eSnSaygDwFMWjK1pUJXkXhexTe5YyxoNn1iCUX5Js">
+<link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
 <link rel="icon" type="image/x-icon" href="assets/favicons/favicon.ico">
+<link rel="apple-touch-icon" href="assets/icons/icon-192x192.png">
 
 <title>Student Hustle Hub | Campus Marketplace for Student Services in Kenya</title>
 
@@ -198,117 +200,164 @@ if ('serviceWorker' in navigator) {
 
 <header id="app-navbar"></header>
 
-<main class="mx-auto max-w-7xl px-4 pb-16 pt-10">
+<main class="mx-auto max-w-7xl px-4 pb-12 pt-8 sm:pt-10">
 
-<section class="hero-shell mx-auto max-w-4xl rounded-3xl px-6 py-10 text-center sm:px-10">
+<section class="hero-shell rounded-3xl px-6 py-10 text-center sm:px-12 sm:py-14">
+  <div class="mx-auto max-w-3xl">
+    <div class="inline-flex items-center gap-2 rounded-full border border-teal-500/20 bg-teal-500/10 px-3.5 py-1 text-xs font-semibold text-teal-700 dark:border-teal-400/25 dark:bg-teal-400/10 dark:text-teal-300">
+      <span class="relative flex h-2 w-2">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75"></span>
+        <span class="relative inline-flex h-2 w-2 rounded-full bg-amber-500"></span>
+      </span>
+      Built for Kenyan Campuses
+    </div>
 
-<div class="inline-flex items-center gap-2 rounded-full border border-slate-200/70 bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 shadow-sm backdrop-blur dark:border-slate-700/60 dark:bg-slate-950/50 dark:text-slate-200">
-<span class="inline-flex h-2 w-2 rounded-full bg-secondary"></span>
-Built for campus
-</div>
+    <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+      Your modern marketplace for
+      <span class="bg-gradient-to-r from-teal-600 via-emerald-500 to-indigo-500 bg-clip-text text-transparent dark:from-teal-400 dark:via-emerald-300 dark:to-indigo-400">
+        student talent
+      </span>.
+    </h1>
 
-<h1 class="mt-5 text-4xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-Your modern marketplace for
-<span class="bg-gradient-to-r from-primary to-indigo-500 bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, rgb(15, 118, 110), rgb(99, 102, 241)); -webkit-background-clip: text; background-clip: text;">
-student talent
-</span>.
-</h1>
+    <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+      Discover tutoring, assignment support, design, programming, CV writing, and campus gigs from trusted students — with transparent KES pricing and instant WhatsApp contact.
+    </p>
 
-<p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
-Discover tutoring, assignment support, design, programming, CV writing, and more from trusted students right on campus.
-</p>
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+      <a href="#services-section" class="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-primary/25 transition hover:brightness-110">
+        <i data-lucide="compass" class="h-4 w-4"></i>
+        Explore services
+      </a>
+      <a href="create-service.html" class="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/90 px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-white hover:border-slate-300 dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:bg-slate-800">
+        <i data-lucide="plus-circle" class="h-4 w-4 text-primary dark:text-teal-400"></i>
+        Post a service
+      </a>
+    </div>
 
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+      <span class="hero-chip inline-flex items-center gap-1.5">
+        <i data-lucide="shield-check" class="h-3.5 w-3.5 text-teal-600 dark:text-teal-400"></i>
+        Campus Peers
+      </span>
+      <span class="hero-chip inline-flex items-center gap-1.5">
+        <i data-lucide="message-circle" class="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"></i>
+        Direct WhatsApp Chat
+      </span>
+      <span class="hero-chip inline-flex items-center gap-1.5">
+        <i data-lucide="star" class="h-3.5 w-3.5 text-amber-500"></i>
+        Verified Reviews &amp; KES
+      </span>
+    </div>
+  </div>
 </section>
 
+<section id="services-section" class="mt-10 scroll-mt-24">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
+        Browse Marketplace
+      </h2>
+      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        Search, filter by category, or switch between student offers and buyer requests.
+      </p>
+    </div>
 
-<section class="mt-10 rounded-3xl border border-slate-200/70 bg-white/55 p-4 shadow-[0_18px_42px_-34px_rgba(15,23,42,.45)] backdrop-blur-sm dark:border-slate-700/60 dark:bg-slate-950/35 sm:p-6">
+    <span id="result-count" class="inline-flex w-fit items-center rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1 text-xs font-semibold text-slate-600 shadow-sm dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-300" aria-live="polite">
+      Loading...
+    </span>
+  </div>
 
-<div class="mb-5 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-<div>
-<h2 class="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
-Services
-</h2>
+  <!-- Quick Category Chips -->
+  <div class="mt-5 flex items-center gap-2 overflow-x-auto pb-1">
+    <button type="button" data-quick-category="" class="quick-cat-btn shrink-0 rounded-full border border-primary bg-primary px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition">All</button>
+    <button type="button" data-quick-category="Tutoring" class="quick-cat-btn shrink-0 rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-primary/40 hover:text-primary dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:text-teal-300">Tutoring</button>
+    <button type="button" data-quick-category="Programming Help" class="quick-cat-btn shrink-0 rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-primary/40 hover:text-primary dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:text-teal-300">Programming</button>
+    <button type="button" data-quick-category="Graphic Design" class="quick-cat-btn shrink-0 rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-primary/40 hover:text-primary dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:text-teal-300">Design</button>
+    <button type="button" data-quick-category="Assignment Help" class="quick-cat-btn shrink-0 rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-primary/40 hover:text-primary dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:text-teal-300">Assignments</button>
+    <button type="button" data-quick-category="CV Writing" class="quick-cat-btn shrink-0 rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-primary/40 hover:text-primary dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:text-teal-300">CV Writing</button>
+    <button type="button" data-quick-category="Photography" class="quick-cat-btn shrink-0 rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-primary/40 hover:text-primary dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:text-teal-300">Photography</button>
+    <button type="button" data-quick-category="Electronics" class="quick-cat-btn shrink-0 rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-primary/40 hover:text-primary dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:text-teal-300">Electronics</button>
+  </div>
 
-<p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
-Search, filter, and sort listings to find the right student service faster.
-</p>
-</div>
+  <!-- Unified Filter Toolbar -->
+  <div class="glass mt-4 rounded-2xl p-4 sm:p-5">
+    <div class="grid gap-3.5 xl:grid-cols-12">
+      <div class="xl:col-span-5">
+        <label for="search" class="block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+          Search
+        </label>
+        <div class="relative mt-1.5">
+          <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+          <input id="search" type="search" placeholder="Search services, skills, or keywords..." class="w-full rounded-xl border border-slate-200/90 bg-white py-2.5 pl-10 pr-9 text-sm text-slate-900 shadow-sm outline-none ring-primary/25 placeholder:text-slate-400 focus:border-primary focus:ring-4 dark:border-slate-700/80 dark:bg-slate-950/60 dark:text-white dark:placeholder:text-slate-400">
+        </div>
+      </div>
 
-<p id="result-count" class="text-sm text-slate-600 dark:text-slate-300" aria-live="polite"></p>
+      <div class="xl:col-span-3">
+        <label for="category" class="block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+          Category
+        </label>
+        <select id="category" class="mt-1.5 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none ring-primary/25 focus:border-primary focus:ring-4 dark:border-slate-700/80 dark:bg-slate-950/60 dark:text-white">
+          <option value="">All categories</option>
+          <option value="Tutoring">Tutoring</option>
+          <option value="Assignment Help">Assignment Help</option>
+          <option value="Graphic Design">Graphic Design</option>
+          <option value="Programming Help">Programming Help</option>
+          <option value="CV Writing">CV Writing</option>
+          <option value="Phone Repair">Phone Repair</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Furniture">Furniture</option>
+          <option value="Photography">Photography</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
 
-</div>
+      <div class="xl:col-span-2">
+        <label for="sort" class="block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+          Sort by
+        </label>
+        <select id="sort" class="mt-1.5 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none ring-primary/25 focus:border-primary focus:ring-4 dark:border-slate-700/80 dark:bg-slate-950/60 dark:text-white">
+          <option value="newest">Newest first</option>
+          <option value="rating-desc">Top rated</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="title-asc">Title: A-Z</option>
+        </select>
+      </div>
 
-<div class="rounded-2xl border border-slate-200/70 bg-white/70 p-4 shadow-sm dark:border-slate-700/60 dark:bg-slate-950/40">
-<div class="grid gap-4 xl:grid-cols-12">
-<label class="block xl:col-span-4">
-<span class="block text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
-Search
-</span>
-<input id="search" type="search" placeholder="Search by title or description" class="mt-1 w-full rounded-xl border border-slate-200/70 bg-white/80 px-3 py-3 text-sm text-slate-900 shadow-sm outline-none ring-primary/30 placeholder:text-slate-400 focus:border-primary/60 focus:ring-4 dark:border-slate-700/60 dark:bg-slate-950/50 dark:text-white dark:placeholder:text-slate-400">
-</label>
+      <div class="flex items-end xl:col-span-2">
+        <button id="clear-filters" type="button" class="inline-flex h-[42px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200/90 bg-slate-50 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700/80 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:bg-slate-800">
+          <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
+          Reset
+        </button>
+      </div>
+    </div>
 
-<label class="block xl:col-span-3">
-<span class="block text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
-Category
-</span>
-<select id="category" class="mt-1 w-full rounded-xl border border-slate-200/70 bg-white/80 px-3 py-3 text-sm text-slate-900 shadow-sm outline-none ring-primary/30 focus:border-primary/60 focus:ring-4 dark:border-slate-700/60 dark:bg-slate-950/50 dark:text-white">
-<option value="">All categories</option>
-<option value="Tutoring">Tutoring</option>
-<option value="Assignment Help">Assignment Help</option>
-<option value="Graphic Design">Graphic Design</option>
-<option value="Programming Help">Programming Help</option>
-<option value="CV Writing">CV Writing</option>
-<option value="Phone Repair">Phone Repair</option>
-<option value="Electronics">Electronics</option>
-<option value="Furniture">Furniture</option>
-<option value="Photography">Photography</option>
-<option value="Other">Other</option>
-</select>
-</label>
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/60 pt-3.5 dark:border-slate-800/80">
+      <div class="inline-flex flex-wrap gap-1.5 rounded-xl bg-slate-100/90 p-1 dark:bg-slate-800/70">
+        <button type="button" data-listing-filter="all" aria-pressed="true" class="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition">
+          All listings
+        </button>
 
-<label class="block xl:col-span-3">
-<span class="block text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
-Sort by
-</span>
-<select id="sort" class="mt-1 w-full rounded-xl border border-slate-200/70 bg-white/80 px-3 py-3 text-sm text-slate-900 shadow-sm outline-none ring-primary/30 focus:border-primary/60 focus:ring-4 dark:border-slate-700/60 dark:bg-slate-950/50 dark:text-white">
-<option value="newest">Newest first</option>
-<option value="rating-desc">Top rated</option>
-<option value="price-asc">Price: low to high</option>
-<option value="price-desc">Price: high to low</option>
-<option value="title-asc">Title: A-Z</option>
-</select>
-</label>
+        <button type="button" data-listing-filter="seller" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
+          Seller offers
+        </button>
 
-<div class="flex items-end xl:col-span-2">
-<button id="clear-filters" type="button" class="inline-flex h-12 w-full items-center justify-center rounded-xl border border-slate-200/70 bg-white px-4 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700/60 dark:bg-slate-950/40 dark:text-slate-200 dark:hover:bg-slate-950/60">
-Reset
-</button>
-</div>
-</div>
+        <button type="button" data-listing-filter="buyer" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
+          Buyer requests
+        </button>
+      </div>
 
-<div class="mt-4 flex flex-wrap gap-2">
-<button type="button" data-listing-filter="all" aria-pressed="true" class="inline-flex items-center gap-2 rounded-full border border-primary bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:brightness-95">
-All listings
-</button>
+      <p class="hidden text-xs text-slate-500 dark:text-slate-400 sm:block">
+        Click any card to view full details, reviews &amp; start a job
+      </p>
+    </div>
+  </div>
 
-<button type="button" data-listing-filter="seller" aria-pressed="false" class="inline-flex items-center gap-2 rounded-full border border-slate-200/70 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700/60 dark:bg-slate-950/40 dark:text-slate-200 dark:hover:bg-slate-950/60">
-Seller offers
-</button>
-
-<button type="button" data-listing-filter="buyer" aria-pressed="false" class="inline-flex items-center gap-2 rounded-full border border-slate-200/70 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700/60 dark:bg-slate-950/40 dark:text-slate-200 dark:hover:bg-slate-950/60">
-Buyer requests
-</button>
-</div>
-</div>
-
-<div id="services-grid" class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-
-<div class="glass rounded-2xl p-6 text-center text-sm text-slate-600 dark:text-slate-300">
-Loading services...
-</div>
-
-</div>
-
+  <div id="services-grid" class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <div class="glass rounded-2xl p-6 text-center text-sm text-slate-600 dark:text-slate-300 md:col-span-2 lg:col-span-3">
+      Loading services...
+    </div>
+  </div>
 </section>
 
 </main>
