@@ -1556,6 +1556,165 @@
     removeHelpDropdown();
   };
 
+  // ========== Custom Confirmation Modal ==========
+  let confirmModalResolve = null;
+
+  const showConfirmModal = (options) => {
+    return new Promise((resolve) => {
+      confirmModalResolve = resolve;
+
+      // Remove any existing confirmation modal
+      const existing = document.getElementById('shhub-confirm-modal');
+      if (existing) existing.remove();
+
+      const { title = 'Confirm', message, confirmText = 'Confirm', cancelText = 'Cancel', variant = 'danger' } = options;
+
+      const variantClasses = {
+        danger: 'bg-rose-600 hover:bg-rose-500',
+        primary: 'bg-primary hover:bg-primary/90',
+        warning: 'bg-amber-600 hover:bg-amber-500',
+      };
+
+      const modal = document.createElement('div');
+      modal.id = 'shhub-confirm-modal';
+      modal.className = 'fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/50 dark:bg-black/70 backdrop-blur-sm';
+      modal.innerHTML = `
+        <div class="w-full max-md glass rounded-2xl p-6 shadow-xl">
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">${escapeHtml(title)}</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">${escapeHtml(message)}</p>
+          <div class="mt-6 flex justify-end gap-3">
+            <button type="button" data-confirm-cancel class="rounded-xl border border-slate-200/70 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700/70 dark:bg-slate-950/50 dark:text-slate-200 dark:hover:bg-slate-950/70">${escapeHtml(cancelText)}</button>
+            <button type="button" data-confirm-ok class="rounded-xl ${variantClasses[variant] || variantClasses.danger} px-4 py-2 text-sm font-medium text-white transition">${escapeHtml(confirmText)}</button>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(modal);
+      refreshIcons();
+
+      // Focus the confirm button for accessibility
+      const confirmBtn = modal.querySelector('[data-confirm-ok]');
+      confirmBtn?.focus();
+
+      const cleanup = () => {
+        modal.remove();
+        document.removeEventListener('keydown', handleKeydown);
+        confirmModalResolve = null;
+      };
+
+      const handleKeydown = (e) => {
+        if (e.key === 'Escape') {
+          cleanup();
+          resolve(false);
+        }
+      };
+
+      document.addEventListener('keydown', handleKeydown);
+
+      modal.querySelector('[data-confirm-cancel]').addEventListener('click', () => {
+        cleanup();
+        resolve(false);
+      });
+
+      modal.querySelector('[data-confirm-ok]').addEventListener('click', () => {
+        cleanup();
+        resolve(true);
+      });
+
+      // Close on backdrop click
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          cleanup();
+          resolve(false);
+        }
+      });
+    });
+  };
+
+  // Convenience wrapper for delete confirmations
+  const confirmDelete = (itemName = 'this item') => showConfirmModal({
+    title: 'Delete',
+    message: `Are you sure you want to delete ${itemName}? This action cannot be undone.`,
+    confirmText: 'Delete',
+    variant: 'danger',
+  });
+
+  // ========== Custom Prompt Modal ==========
+  let promptModalResolve = null;
+
+  const showPromptModal = (options) => {
+    return new Promise((resolve) => {
+      promptModalResolve = resolve;
+
+      // Remove any existing prompt modal
+      const existing = document.getElementById('shhub-prompt-modal');
+      if (existing) existing.remove();
+
+      const { title = 'Input', message, placeholder = '', defaultValue = '', confirmText = 'OK', cancelText = 'Cancel', inputType = 'text' } = options;
+
+      const modal = document.createElement('div');
+      modal.id = 'shhub-prompt-modal';
+      modal.className = 'fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/50 dark:bg-black/70 backdrop-blur-sm';
+      modal.innerHTML = `
+        <div class="w-full max-md glass rounded-2xl p-6 shadow-xl">
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">${escapeHtml(title)}</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">${escapeHtml(message)}</p>
+          <input type="${escapeHtml(inputType)}" id="shhub-prompt-input" value="${escapeHtml(defaultValue)}" placeholder="${escapeHtml(placeholder)}" class="mt-4 w-full rounded-xl border border-slate-200/70 bg-white/80 px-3 py-3 text-sm text-slate-900 shadow-sm outline-none ring-primary/30 focus:border-primary/60 focus:ring-4 dark:border-slate-700/60 dark:bg-slate-950/50 dark:text-white" autofocus>
+          <div class="mt-6 flex justify-end gap-3">
+            <button type="button" data-prompt-cancel class="rounded-xl border border-slate-200/70 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700/70 dark:bg-slate-950/50 dark:text-slate-200 dark:hover:bg-slate-950/70">${escapeHtml(cancelText)}</button>
+            <button type="button" data-prompt-ok class="rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white transition hover:brightness-95">${escapeHtml(confirmText)}</button>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(modal);
+      refreshIcons();
+
+      // Focus the input
+      const input = modal.querySelector('#shhub-prompt-input');
+      input?.focus();
+      input?.select();
+
+      const cleanup = () => {
+        modal.remove();
+        document.removeEventListener('keydown', handleKeydown);
+        promptModalResolve = null;
+      };
+
+      const handleKeydown = (e) => {
+        if (e.key === 'Escape') {
+          cleanup();
+          resolve(null);
+        }
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          cleanup();
+          resolve(input?.value ?? '');
+        }
+      };
+
+      document.addEventListener('keydown', handleKeydown);
+
+      modal.querySelector('[data-prompt-cancel]').addEventListener('click', () => {
+        cleanup();
+        resolve(null);
+      });
+
+      modal.querySelector('[data-prompt-ok]').addEventListener('click', () => {
+        cleanup();
+        resolve(input?.value ?? '');
+      });
+
+      // Close on backdrop click
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          cleanup();
+          resolve(null);
+        }
+      });
+    });
+  };
+
   const renderFooter = () => {
     const existingFooter = document.getElementById('app-footer');
     existingFooter?.remove();
@@ -1824,6 +1983,9 @@
     apiAdminDeleteUser,
     apiAdminDeleteService,
     apiAdminDeleteReview,
+    showConfirmModal,
+    confirmDelete,
+    showPromptModal,
   };
 
   document.addEventListener('DOMContentLoaded', init);

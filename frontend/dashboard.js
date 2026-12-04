@@ -645,7 +645,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (deleteButton) {
       const id = deleteButton.getAttribute('data-id');
       if (!id) return;
-      if (!confirm('Delete this service?')) return;
+      const confirmed = await window.SHHub?.confirmDelete?.('this service');
+      if (!confirmed) return;
       try {
         await removeServiceData(id);
         await renderMyServices();
@@ -672,7 +673,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const jobId = actionBtn.getAttribute('data-job-id');
     const nextStatus = actionBtn.getAttribute('data-next-status');
     if (!jobId || !nextStatus) return;
-    if (nextStatus === 'cancelled' && !confirm('Cancel this job?')) return;
+    if (nextStatus === 'cancelled') {
+      const confirmed = await window.SHHub?.confirmDelete?.('this job');
+      if (!confirmed) return;
+    }
     try {
       await window.SHHub?.apiUpdateJobStatus?.(jobId, nextStatus);
       await renderStatsAndHistory();
