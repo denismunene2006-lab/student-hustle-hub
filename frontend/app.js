@@ -1563,7 +1563,7 @@
 
     const footer = document.createElement('footer');
     footer.id = 'app-footer';
-    footer.className = 'site-footer mt-12';
+    footer.className = 'floating-footer-shell fixed inset-x-0 bottom-0 z-40 px-3 pb-3 sm:px-4 sm:pb-4';
 
     const quickLinks = [
       `<a href="index.html" class="${linkClass(false, getCurrentPage() === 'index.html')}">Browse</a>`,
@@ -1575,26 +1575,29 @@
     ].filter(Boolean).join('');
 
     footer.innerHTML = `
-      <div class="mx-auto max-w-7xl px-4 py-6">
-        <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white shadow-sm shadow-teal-600/20">
-              <i data-lucide="briefcase" class="h-4 w-4"></i>
-            </span>
-            <div class="min-w-0">
-              <p class="truncate text-sm font-bold text-slate-900 dark:text-white">Student Hustle Hub</p>
-              <p class="truncate text-xs text-slate-500 dark:text-slate-400">Built for Kenyan campus talent &amp; trusted student services.</p>
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="floating-footer-card rounded-2xl px-4 py-3 sm:px-5">
+          <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-white ring-1 ring-primary/30 shadow-sm">
+                <i data-lucide="briefcase" class="h-4 w-4"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">Student Hustle Hub</p>
+                <p class="truncate text-xs text-slate-500 dark:text-slate-400">Find trusted student services on campus.</p>
+              </div>
             </div>
-          </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="flex flex-wrap items-center gap-1">
-              ${quickLinks}
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="hidden items-center gap-2 md:flex">
+                ${quickLinks}
+              </div>
+              <button type="button" data-action="help-footer" class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-600">
+                <i data-lucide="message-circle" class="h-4 w-4"></i>
+                <span class="sm:hidden">Help</span>
+                <span class="hidden sm:inline">Help WhatsApp ${SUPPORT_NUMBER_DISPLAY}</span>
+              </button>
             </div>
-            <button type="button" data-action="help-footer" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-500">
-              <i data-lucide="message-circle" class="h-4 w-4"></i>
-              <span>Help WhatsApp ${SUPPORT_NUMBER_DISPLAY}</span>
-            </button>
           </div>
         </div>
       </div>
@@ -1607,7 +1610,8 @@
       document.body.appendChild(footer);
     }
 
-    // Footer help button - opens upward when near bottom of viewport.
+    // Footer help button - the lower/ footer nav is pinned to the bottom,
+    // so its dropdown opens upward to avoid being clipped.
     footer.querySelector('[data-action="help-footer"]')?.addEventListener('click', function (e) {
       e.preventDefault();
       showHelpDropdown(this, 'up');

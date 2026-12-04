@@ -37,6 +37,13 @@ body {
   flex-direction: column;
   min-height: 100vh;
   background-color: rgb(var(--canvas));
+  padding-bottom: 7.5rem;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding-bottom: 6.5rem;
+  }
 }
 
 main {
@@ -215,6 +222,10 @@ html.dark .service-pill {
 html.dark .site-footer {
   background: rgba(7, 11, 20, 0.84);
   border-top-color: rgba(51, 65, 85, 0.6);
+}
+
+.floating-footer-shell {
+  pointer-events: none;
 }
 
 .floating-footer-card {
