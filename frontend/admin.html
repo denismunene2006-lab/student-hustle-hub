@@ -434,10 +434,23 @@
                     const label = (name || email || 'this user').trim();
                     let reason = '';
                     if (nextSuspended) {
-                        reason = prompt(`Suspend ${label}? Provide a reason (optional).`, '');
-                        if (reason === null) return;
+                      reason = await window.SHHub?.showPromptModal?.({
+                        title: 'Suspend User',
+                        message: `Provide a reason for suspending ${label} (optional):`,
+                        placeholder: 'Reason for suspension',
+                        confirmText: 'Suspend',
+                        cancelText: 'Cancel',
+                      });
+                      if (reason === null) return;
                     } else {
-                        if (!confirm(`Unsuspend ${label}? They will be able to log in again.`)) return;
+                      const confirmed = await window.SHHub?.showConfirmModal?.({
+                        title: 'Unsuspend User',
+                        message: `Unsuspend ${label}? They will be able to log in again.`,
+                        confirmText: 'Unsuspend',
+                        cancelText: 'Cancel',
+                        variant: 'primary',
+                      });
+                      if (!confirmed) return;
                     }
 
                     try {
@@ -465,7 +478,8 @@
                 if (!button) return;
                 const serviceId = button.getAttribute('data-service-id');
                 if (!serviceId) return;
-                if (!confirm('Delete this service listing?')) return;
+                const confirmed = await window.SHHub?.confirmDelete?.('this service listing');
+                if (!confirmed) return;
 
                 try {
                     if (isApiMode && window.SHHub?.apiAdminDeleteService) {
@@ -491,7 +505,8 @@
                 if (!button) return;
                 const reviewId = button.getAttribute('data-review-id');
                 if (!reviewId) return;
-                if (!confirm('Delete this review?')) return;
+                const confirmed = await window.SHHub?.confirmDelete?.('this review');
+                if (!confirmed) return;
 
                 try {
                     if (isApiMode && window.SHHub?.apiAdminDeleteReview) {
