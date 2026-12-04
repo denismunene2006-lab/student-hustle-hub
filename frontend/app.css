@@ -297,7 +297,7 @@ textarea.auto-grow {
 
 @media (max-width: 767px) {
   body {
-    padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
+    padding-top: calc(4.75rem + env(safe-area-inset-top, 0px));
   }
 
   nav.app-navbar-shell {
